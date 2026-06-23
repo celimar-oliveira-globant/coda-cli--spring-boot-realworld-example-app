@@ -48,6 +48,40 @@ public class Article {
     this.updatedAt = createdAt;
   }
 
+  public Article(
+      String id,
+      String userId,
+      String slug,
+      String title,
+      String description,
+      String body,
+      List<Tag> tags,
+      DateTime createdAt,
+      DateTime updatedAt) {
+    this.id = id;
+    this.userId = userId;
+    this.slug = slug;
+    this.title = title;
+    this.description = description;
+    this.body = body;
+    this.tags = tags;
+    this.createdAt = createdAt;
+    this.updatedAt = updatedAt;
+  }
+
+  public static Article fromPersistence(
+      String id,
+      String userId,
+      String slug,
+      String title,
+      String description,
+      String body,
+      List<Tag> tags,
+      DateTime createdAt,
+      DateTime updatedAt) {
+    return new Article(id, userId, slug, title, description, body, tags, createdAt, updatedAt);
+  }
+
   public void update(String title, String description, String body) {
     if (!Util.isEmpty(title)) {
       this.title = title;

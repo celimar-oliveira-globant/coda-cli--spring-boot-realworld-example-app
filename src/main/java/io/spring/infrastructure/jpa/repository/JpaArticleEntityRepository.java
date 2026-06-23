@@ -33,4 +33,19 @@ public interface JpaArticleEntityRepository extends JpaRepository<JpaArticleEnti
           + " WHERE f.id.userId = :userId ORDER BY a.createdAt DESC")
   List<JpaArticleEntity> findFavoritedByUserId(
       @Param("userId") String userId, org.springframework.data.domain.Pageable pageable);
+
+  @Query(
+      "SELECT COUNT(a) FROM JpaArticleEntity a"
+          + " JOIN JpaArticleFavoriteEntity f ON f.id.articleId = a.id"
+          + " WHERE f.id.userId = :userId")
+  long countFavoritedByUserId(@Param("userId") String userId);
+
+  @Query("SELECT COUNT(a) FROM JpaArticleEntity a" + " JOIN a.tags t WHERE t.name = :tag")
+  long countByTagName(@Param("tag") String tag);
+
+  @Query("SELECT COUNT(a) FROM JpaArticleEntity a" + " WHERE a.userId = :authorId")
+  long countByUserId(@Param("authorId") String authorId);
+
+  @Query("SELECT COUNT(a) FROM JpaArticleEntity a" + " WHERE a.userId IN :authorIds")
+  long countByUserIdIn(java.util.List<String> authorIds);
 }

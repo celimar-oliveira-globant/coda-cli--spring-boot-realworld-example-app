@@ -203,8 +203,7 @@ public class GraphQLContractTest extends ContractTestBase {
   @Test
   @DisplayName("Tags query should return tag list")
   void tagsQuery_shouldReturnTagsList() {
-    String tagsQuery =
-        """
+    String tagsQuery = """
             query {
                 tags
             }

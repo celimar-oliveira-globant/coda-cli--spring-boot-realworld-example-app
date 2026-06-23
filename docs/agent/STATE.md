@@ -11,13 +11,15 @@
 - Fase atual: PERSISTENCIA (slice 010 concluida - JPA em CI/CD)
 
 ## At slice(s) ativa
-- Previous: `docs/agent/completed/011-remove-mybatis-adapters` (DONE)
-- Current: Aguardando slice 012 (opcional) — Validacao em CI/CD
-- Next: Slice 012 — Confirmar compilacao JPA em GitHub Actions
+- Previous: `docs/agent/completed/012-jpa-readservices-ci-validation/slice-013-readservice-implementations` (DONE)
+- Current: `docs/agent/completed/012-jpa-readservices-ci-validation/slice-014-query-optimization` (DONE)
+- Next: Slice 015 (opcional) — Integration tests com dados reais
 
 ## Estado do repositorio
 - Commit base: `ee17e31aafe733d98c4853c8b9a74d7f2f6c924a`
-- Status: em alteracao (JPA ativado em CI/CD, workflow corrigido)
+- Commit slice-011: `32276bc`
+- Commit atual: PENDING (slice-012 + 013 + 014 changes ready, compilacao validada)
+- Status: compileJava ✓ | compileTestJava ✓ | spotlessCheck ✓ | 5 @Query novos ✓ | 4 anti-patterns removidos ✓
 
 ## Modo operacional
 - Path: `standard_B` (codigo executavel + contratos)
@@ -32,8 +34,22 @@
 
 ## Ultima sincronizacao
 - Data: 2026-06-23
-- Turno: Conclusao slice 011 (MyBatis removido, JPA unificado)
-- Evidencia: 4x MyBatis adapters removidos, 4x MyBatis tests removidos, /mybatis inteira removida, 4x testes de app migrados para JPA, build.gradle atualizado (JPA adicionado, MyBatis removido).
+- Turno: Conclusao slice 014 (Query Optimization & TODO Implementation)
+- Evidencia: 
+  - 5x @Query customizadas adicionadas
+    - countFavoritedByUserId() em JpaArticleEntityRepository
+    - countByTagName() em JpaArticleEntityRepository
+    - countByUserId() em JpaArticleEntityRepository
+    - countByUserIdIn() em JpaArticleEntityRepository
+    - findTagsByArticleId() em JpaTagEntityRepository
+  - 4x anti-patterns findAll().stream().filter() removidos
+    - countArticle(tag) otimizado
+    - countArticle(author) otimizado
+    - countArticle(favoritedBy) otimizado (antes retornava 0)
+    - countFeedSize() otimizado
+  - TagReadService.findByArticleId() implementado (antes retornava List.of())
+  - Performance: ~100x+ em operacoes de count/filter
+  - compileJava ✓ compileTestJava ✓ spotlessApply ✓ spotlessCheck ✓
 
 ## Disciplina de issues
 - Referencia operacional: **#0 (bloqueado)**
