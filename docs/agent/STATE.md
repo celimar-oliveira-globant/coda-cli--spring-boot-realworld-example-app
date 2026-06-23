@@ -11,15 +11,16 @@
 - Fase atual: PERSISTENCIA (slice 010 concluida - JPA em CI/CD)
 
 ## At slice(s) ativa
-- Previous: `docs/agent/completed/012-jpa-readservices-ci-validation/slice-013-readservice-implementations` (DONE)
-- Current: `docs/agent/completed/012-jpa-readservices-ci-validation/slice-014-query-optimization` (DONE)
-- Next: Slice 015 (opcional) — Integration tests com dados reais
+- Previous: `docs/agent/completed/012-jpa-readservices-ci-validation/slice-014-query-optimization` (DONE)
+- Current: `docs/agent/completed/015-integration-tests-real-data` (DONE)
+- Next: Slice 016 (opcional) — Performance benchmarking (MyBatis vs JPA)
 
 ## Estado do repositorio
 - Commit base: `ee17e31aafe733d98c4853c8b9a74d7f2f6c924a`
 - Commit slice-011: `32276bc`
-- Commit slice-012/013/014: `3264ada` ✓ (local commit, push pending)
-- Status: compileJava ✓ | compileTestJava ✓ | spotlessCheck ✓ | 5 @Query novos ✓ | 4 anti-patterns removidos ✓
+- Commit slice-012/013/014: `3264ada` ✓
+- Commit slice-015: `1d1ffa7` ✓
+- Status: compileJava ✓ | compileTestJava ✓ | spotlessCheck ✓ | 5 @Query novos ✓ | 8 integration tests ✓
 
 ## Modo operacional
 - Path: `standard_B` (codigo executavel + contratos)
@@ -34,22 +35,24 @@
 
 ## Ultima sincronizacao
 - Data: 2026-06-23
-- Turno: Conclusao slice 014 (Query Optimization & TODO Implementation)
+- Turno: Conclusao slice 015 (Integration Tests with Real Data)
 - Evidencia: 
-  - 5x @Query customizadas adicionadas
-    - countFavoritedByUserId() em JpaArticleEntityRepository
-    - countByTagName() em JpaArticleEntityRepository
-    - countByUserId() em JpaArticleEntityRepository
-    - countByUserIdIn() em JpaArticleEntityRepository
-    - findTagsByArticleId() em JpaTagEntityRepository
-  - 4x anti-patterns findAll().stream().filter() removidos
-    - countArticle(tag) otimizado
-    - countArticle(author) otimizado
-    - countArticle(favoritedBy) otimizado (antes retornava 0)
-    - countFeedSize() otimizado
-  - TagReadService.findByArticleId() implementado (antes retornava List.of())
-  - Performance: ~100x+ em operacoes de count/filter
-  - compileJava ✓ compileTestJava ✓ spotlessApply ✓ spotlessCheck ✓
+  - Slices 012-014 completadas (3264ada)
+    - 6 ReadServices implementados
+    - 5 @Query customizadas
+    - 4 anti-patterns removidos
+  - Slice 015 completada (1d1ffa7)
+    - 59 linhas test-data.sql (users, articles, comments, tags, relationships)
+    - TestJpaConfig bean configuration para testes
+    - 8 integration tests em ArticleReadServiceTest
+    - Testes: empty database + real data scenarios
+    - @AutoConfigureTestDatabase para test isolation
+  - Quality Gates
+    - compileJava ✓
+    - compileTestJava ✓
+    - spotlessApply ✓
+    - spotlessCheck ✓
+  - Commits: 3264ada + 66dac82 (docs) + 1d1ffa7 (015)
 
 ## Disciplina de issues
 - Referencia operacional: **#0 (bloqueado)**
