@@ -1,0 +1,9 @@
+{
+    "coda.advancedSettings": {
+        "backendPort": 64080,
+        "headersTimeout": 0,
+        "bodyTimeout": 0
+    },
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "java.compile.nullAnalysis.mode": "automatic"
+}

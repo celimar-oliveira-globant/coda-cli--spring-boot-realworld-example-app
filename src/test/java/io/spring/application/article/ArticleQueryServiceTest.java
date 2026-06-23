@@ -16,9 +16,9 @@ import io.spring.core.user.FollowRelation;
 import io.spring.core.user.User;
 import io.spring.core.user.UserRepository;
 import io.spring.infrastructure.DbTestBase;
-import io.spring.infrastructure.repository.MyBatisArticleFavoriteRepository;
-import io.spring.infrastructure.repository.MyBatisArticleRepository;
-import io.spring.infrastructure.repository.MyBatisUserRepository;
+import io.spring.infrastructure.repository.JpaArticleFavoriteRepositoryAdapter;
+import io.spring.infrastructure.repository.JpaArticleRepositoryAdapter;
+import io.spring.infrastructure.repository.JpaUserRepositoryAdapter;
 import java.util.Arrays;
 import java.util.Optional;
 import org.joda.time.DateTime;
@@ -30,9 +30,9 @@ import org.springframework.context.annotation.Import;
 
 @Import({
   ArticleQueryService.class,
-  MyBatisUserRepository.class,
-  MyBatisArticleRepository.class,
-  MyBatisArticleFavoriteRepository.class
+  JpaUserRepositoryAdapter.class,
+  JpaArticleRepositoryAdapter.class,
+  JpaArticleFavoriteRepositoryAdapter.class
 })
 public class ArticleQueryServiceTest extends DbTestBase {
   @Autowired private ArticleQueryService queryService;
