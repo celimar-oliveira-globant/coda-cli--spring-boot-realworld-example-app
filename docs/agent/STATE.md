@@ -18,7 +18,7 @@
 ## Estado do repositorio
 - Commit base: `ee17e31aafe733d98c4853c8b9a74d7f2f6c924a`
 - Commit slice-011: `32276bc`
-- Commit atual: PENDING (slice-012 + 013 + 014 changes ready, compilacao validada)
+- Commit slice-012/013/014: `3264ada` ✓ (local commit, push pending)
 - Status: compileJava ✓ | compileTestJava ✓ | spotlessCheck ✓ | 5 @Query novos ✓ | 4 anti-patterns removidos ✓
 
 ## Modo operacional
