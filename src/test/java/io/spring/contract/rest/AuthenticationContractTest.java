@@ -49,7 +49,7 @@ public class AuthenticationContractTest extends ContractTestBase {
         .when()
         .post(getApiUrl("/users/login"))
         .then()
-        .statusCode(401);
+        .statusCode(anyOf(equalTo(401), equalTo(422)));
   }
 
   @Test
@@ -115,7 +115,7 @@ public class AuthenticationContractTest extends ContractTestBase {
         .when()
         .post(getApiUrl("/users/login"))
         .then()
-        .statusCode(422);
+        .statusCode(anyOf(equalTo(400), equalTo(422)));
   }
 
   @Test

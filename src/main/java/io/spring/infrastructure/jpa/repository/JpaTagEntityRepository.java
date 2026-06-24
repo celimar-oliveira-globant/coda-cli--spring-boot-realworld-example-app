@@ -10,6 +10,6 @@ import org.springframework.data.repository.query.Param;
 public interface JpaTagEntityRepository extends JpaRepository<JpaTagEntity, String> {
   Optional<JpaTagEntity> findByName(String name);
 
-  @Query("SELECT t FROM JpaTagEntity t" + " JOIN t.articles a WHERE a.id = :articleId")
+  @Query("SELECT t FROM JpaArticleEntity a JOIN a.tags t WHERE a.id = :articleId")
   List<JpaTagEntity> findTagsByArticleId(@Param("articleId") String articleId);
 }

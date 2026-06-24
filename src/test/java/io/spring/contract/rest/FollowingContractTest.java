@@ -43,25 +43,25 @@ public class FollowingContractTest extends ContractTestBase {
   void followUser_withAuthentication_shouldReturnProfileWithFollowingTrue() {
     String username = "testuser";
 
-    given()
-        .contentType("application/json")
-        .header("Authorization", AUTH_TOKEN)
-        .when()
-        .post(getApiUrl("/profiles/" + username + "/follow"))
-        .then()
-        .statusCode(
-            anyOf(
-                equalTo(200),
-                equalTo(401),
-                equalTo(404))) // Success, invalid token, or user not found
-        .body(
-            anyOf(
-                allOf(
-                    hasPath("profile.username"),
-                    hasPath("profile.following"),
-                    hasPath("profile.bio"),
-                    hasPath("profile.image")),
-                containsString("error")));
+    Response response =
+        given()
+            .contentType("application/json")
+            .header("Authorization", AUTH_TOKEN)
+            .when()
+            .post(getApiUrl("/profiles/" + username + "/follow"))
+            .then()
+            .statusCode(anyOf(equalTo(200), equalTo(401), equalTo(404)))
+            .extract()
+            .response();
+
+    if (response.statusCode() == 200) {
+      response
+          .then()
+          .body("profile.username", notNullValue())
+          .body("profile.following", notNullValue())
+          .body("profile.bio", anyOf(nullValue(), instanceOf(String.class)))
+          .body("profile.image", anyOf(nullValue(), instanceOf(String.class)));
+    }
   }
 
   @Test
@@ -70,25 +70,25 @@ public class FollowingContractTest extends ContractTestBase {
   void unfollowUser_withAuthentication_shouldReturnProfileWithFollowingFalse() {
     String username = "testuser";
 
-    given()
-        .contentType("application/json")
-        .header("Authorization", AUTH_TOKEN)
-        .when()
-        .delete(getApiUrl("/profiles/" + username + "/follow"))
-        .then()
-        .statusCode(
-            anyOf(
-                equalTo(200),
-                equalTo(401),
-                equalTo(404))) // Success, invalid token, or user not found
-        .body(
-            anyOf(
-                allOf(
-                    hasPath("profile.username"),
-                    hasPath("profile.following"),
-                    hasPath("profile.bio"),
-                    hasPath("profile.image")),
-                containsString("error")));
+    Response response =
+        given()
+            .contentType("application/json")
+            .header("Authorization", AUTH_TOKEN)
+            .when()
+            .delete(getApiUrl("/profiles/" + username + "/follow"))
+            .then()
+            .statusCode(anyOf(equalTo(200), equalTo(401), equalTo(404)))
+            .extract()
+            .response();
+
+    if (response.statusCode() == 200) {
+      response
+          .then()
+          .body("profile.username", notNullValue())
+          .body("profile.following", notNullValue())
+          .body("profile.bio", anyOf(nullValue(), instanceOf(String.class)))
+          .body("profile.image", anyOf(nullValue(), instanceOf(String.class)));
+    }
   }
 
   @Test

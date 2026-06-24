@@ -14,6 +14,7 @@ import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabas
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.jdbc.Sql;
 
 /**
@@ -26,8 +27,10 @@ import org.springframework.test.context.jdbc.Sql;
  */
 @DataJpaTest
 @Import(TestJpaConfig.class)
-@AutoConfigureTestDatabase(replace = Replace.ANY)
+@AutoConfigureTestDatabase(replace = Replace.NONE)
 @ActiveProfiles("test")
+@TestPropertySource(
+    properties = {"spring.flyway.enabled=false", "spring.jpa.hibernate.ddl-auto=create-drop"})
 public class ArticleReadServiceBenchmarkTest {
 
   @Autowired private ArticleReadService articleReadService;
@@ -68,14 +71,14 @@ public class ArticleReadServiceBenchmarkTest {
 
     // Warm-up
     for (int i = 0; i < WARM_UP_ITERATIONS; i++) {
-      articleReadService.countArticle(null, "user-1", null);
+      articleReadService.countArticle(null, "johndoe", null);
     }
 
     // Benchmark
     List<Long> times = new ArrayList<>();
     for (int i = 0; i < BENCHMARK_ITERATIONS; i++) {
       Instant start = Instant.now();
-      int result = articleReadService.countArticle(null, "user-1", null);
+      int result = articleReadService.countArticle(null, "johndoe", null);
       Instant end = Instant.now();
 
       long duration = Duration.between(start, end).toMillis();
@@ -94,14 +97,14 @@ public class ArticleReadServiceBenchmarkTest {
 
     // Warm-up
     for (int i = 0; i < WARM_UP_ITERATIONS; i++) {
-      articleReadService.countArticle(null, null, "user-2");
+      articleReadService.countArticle(null, null, "janedoe");
     }
 
     // Benchmark
     List<Long> times = new ArrayList<>();
     for (int i = 0; i < BENCHMARK_ITERATIONS; i++) {
       Instant start = Instant.now();
-      int result = articleReadService.countArticle(null, null, "user-2");
+      int result = articleReadService.countArticle(null, null, "janedoe");
       Instant end = Instant.now();
 
       long duration = Duration.between(start, end).toMillis();

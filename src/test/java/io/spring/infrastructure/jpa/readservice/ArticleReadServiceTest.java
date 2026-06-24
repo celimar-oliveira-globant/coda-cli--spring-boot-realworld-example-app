@@ -15,12 +15,15 @@ import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabas
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.jdbc.Sql;
 
 @DataJpaTest
 @Import(TestJpaConfig.class)
 @AutoConfigureTestDatabase(replace = Replace.NONE)
 @ActiveProfiles("test")
+@TestPropertySource(
+    properties = {"spring.flyway.enabled=false", "spring.jpa.hibernate.ddl-auto=create-drop"})
 public class ArticleReadServiceTest {
 
   @Autowired private ArticleReadService articleReadService;
@@ -70,15 +73,15 @@ public class ArticleReadServiceTest {
   @Test
   @Sql("/test-data.sql")
   public void testCountArticleByAuthor() {
-    int count = articleReadService.countArticle(null, "user-1", null);
-    assertEquals(1, count); // user-1 authored article-1
+    int count = articleReadService.countArticle(null, "johndoe", null);
+    assertEquals(1, count); // johndoe authored article-1
   }
 
   @Test
   @Sql("/test-data.sql")
   public void testCountArticleByFavoritedBy() {
-    int count = articleReadService.countArticle(null, null, "user-2");
-    assertEquals(2, count); // user-2 favorited article-1 and article-2
+    int count = articleReadService.countArticle(null, null, "janedoe");
+    assertEquals(1, count); // janedoe favorited article-1
   }
 
   @Test

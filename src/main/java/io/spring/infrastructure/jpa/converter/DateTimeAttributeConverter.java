@@ -1,8 +1,8 @@
 package io.spring.infrastructure.jpa.converter;
 
-import jakarta.persistence.AttributeConverter;
-import jakarta.persistence.Converter;
 import java.sql.Timestamp;
+import javax.persistence.AttributeConverter;
+import javax.persistence.Converter;
 import org.joda.time.DateTime;
 
 @Converter(autoApply = true)

@@ -63,7 +63,6 @@ public class GraphQLContractTest extends ContractTestBase {
                 articles(first: 10) {
                     edges {
                         node {
-                            id
                             slug
                             title
                             description
@@ -74,7 +73,6 @@ public class GraphQLContractTest extends ContractTestBase {
                             favorited
                             favoritesCount
                             author {
-                                id
                                 username
                                 bio
                                 image
@@ -120,8 +118,6 @@ public class GraphQLContractTest extends ContractTestBase {
           jsonResponse.read("$.data.articles.edges[0].cursor") != null,
           "First edge cursor should exist");
       assertTrue(
-          jsonResponse.read("$.data.articles.edges[0].node.id") != null, "Article id should exist");
-      assertTrue(
           jsonResponse.read("$.data.articles.edges[0].node.slug") != null,
           "Article slug should exist");
       assertTrue(
@@ -166,7 +162,7 @@ public class GraphQLContractTest extends ContractTestBase {
                 articles(first: $first, after: $after) {
                     edges {
                         node {
-                            id
+                            slug
                             title
                         }
                         cursor

@@ -17,22 +17,26 @@ public class CurrentUserContractTest extends ContractTestBase {
   void getCurrentUser_withValidToken_shouldReturnUserData() {
     String validToken = "Bearer valid-jwt-token";
 
-    given()
-        .contentType("application/json")
-        .header("Authorization", validToken)
-        .when()
-        .get(getApiUrl("/user"))
-        .then()
-        .statusCode(anyOf(equalTo(200), equalTo(401))) // Valid token or invalid/expired
-        .body(
-            anyOf(
-                allOf(
-                    hasPath("user.email"),
-                    hasPath("user.username"),
-                    hasPath("user.token"),
-                    hasPath("user.bio"),
-                    hasPath("user.image")),
-                containsString("error")));
+    Response response =
+        given()
+            .contentType("application/json")
+            .header("Authorization", validToken)
+            .when()
+            .get(getApiUrl("/user"))
+            .then()
+            .statusCode(anyOf(equalTo(200), equalTo(401)))
+            .extract()
+            .response();
+
+    if (response.statusCode() == 200) {
+      response
+          .then()
+          .body("user.email", notNullValue())
+          .body("user.username", notNullValue())
+          .body("user.token", notNullValue())
+          .body("user.bio", anyOf(nullValue(), instanceOf(String.class)))
+          .body("user.image", anyOf(nullValue(), instanceOf(String.class)));
+    }
   }
 
   @Test
@@ -113,27 +117,27 @@ public class CurrentUserContractTest extends ContractTestBase {
     userData.put("image", "https://example.com/image.jpg");
     userRequest.put("user", userData);
 
-    given()
-        .contentType("application/json")
-        .header("Authorization", validToken)
-        .body(userRequest)
-        .when()
-        .put(getApiUrl("/user"))
-        .then()
-        .statusCode(
-            anyOf(
-                equalTo(200),
-                equalTo(401),
-                equalTo(422))) // Success, invalid token, or validation error
-        .body(
-            anyOf(
-                allOf(
-                    hasPath("user.email"),
-                    hasPath("user.username"),
-                    hasPath("user.bio"),
-                    hasPath("user.image"),
-                    hasPath("user.token")),
-                containsString("error")));
+    Response response =
+        given()
+            .contentType("application/json")
+            .header("Authorization", validToken)
+            .body(userRequest)
+            .when()
+            .put(getApiUrl("/user"))
+            .then()
+            .statusCode(anyOf(equalTo(200), equalTo(401), equalTo(422)))
+            .extract()
+            .response();
+
+    if (response.statusCode() == 200) {
+      response
+          .then()
+          .body("user.email", notNullValue())
+          .body("user.username", notNullValue())
+          .body("user.bio", anyOf(nullValue(), instanceOf(String.class)))
+          .body("user.image", anyOf(nullValue(), instanceOf(String.class)))
+          .body("user.token", notNullValue());
+    }
   }
 
   @Test
@@ -244,26 +248,25 @@ public class CurrentUserContractTest extends ContractTestBase {
     userData.put("bio", "Updated bio only"); // Only update bio
     userRequest.put("user", userData);
 
-    given()
-        .contentType("application/json")
-        .header("Authorization", validToken)
-        .body(userRequest)
-        .when()
-        .put(getApiUrl("/user"))
-        .then()
-        .statusCode(
-            anyOf(
-                equalTo(200),
-                equalTo(401),
-                equalTo(422))) // Success, invalid token, or validation error
-        .body(
-            anyOf(
-                allOf(
-                    hasPath("user.bio"),
-                    hasPath("user.email"), // Should still have email
-                    hasPath("user.username") // Should still have username
-                    ),
-                containsString("error")));
+    Response response =
+        given()
+            .contentType("application/json")
+            .header("Authorization", validToken)
+            .body(userRequest)
+            .when()
+            .put(getApiUrl("/user"))
+            .then()
+            .statusCode(anyOf(equalTo(200), equalTo(401), equalTo(422)))
+            .extract()
+            .response();
+
+    if (response.statusCode() == 200) {
+      response
+          .then()
+          .body("user.bio", notNullValue())
+          .body("user.email", notNullValue())
+          .body("user.username", notNullValue());
+    }
   }
 
   @Test

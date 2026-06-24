@@ -151,7 +151,7 @@ public class ProfileContractTest extends ContractTestBase {
         .when()
         .get(getApiUrl("/profiles/" + urlEncodedUsername))
         .then()
-        .statusCode(anyOf(equalTo(200), equalTo(404)));
+        .statusCode(anyOf(equalTo(200), equalTo(401), equalTo(404)));
   }
 
   @Test

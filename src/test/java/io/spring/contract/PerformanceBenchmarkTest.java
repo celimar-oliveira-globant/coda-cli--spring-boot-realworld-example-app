@@ -36,7 +36,7 @@ public class PerformanceBenchmarkTest extends ContractTestBase {
                 articles(first: 10) {
                     edges {
                         node {
-                            id
+                            slug
                             title
                         }
                     }
@@ -50,7 +50,7 @@ public class PerformanceBenchmarkTest extends ContractTestBase {
         .contentType("application/json")
         .body(requestBody)
         .when()
-        .post("/graphql")
+        .post(getApiUrl("/graphql"))
         .then()
         .statusCode(200)
         .time(lessThan(SINGLE_REQUEST_MAX_MS));

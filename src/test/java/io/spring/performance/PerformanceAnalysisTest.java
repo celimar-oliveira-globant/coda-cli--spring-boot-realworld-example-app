@@ -13,6 +13,7 @@ import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabas
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.jdbc.Sql;
 
 /**
@@ -25,8 +26,10 @@ import org.springframework.test.context.jdbc.Sql;
  */
 @DataJpaTest
 @Import(TestJpaConfig.class)
-@AutoConfigureTestDatabase(replace = Replace.ANY)
+@AutoConfigureTestDatabase(replace = Replace.NONE)
 @ActiveProfiles("test")
+@TestPropertySource(
+    properties = {"spring.flyway.enabled=false", "spring.jpa.hibernate.ddl-auto=create-drop"})
 public class PerformanceAnalysisTest {
 
   @Autowired private ArticleReadService articleReadService;
@@ -78,7 +81,7 @@ public class PerformanceAnalysisTest {
     System.out.println("  Problem: Loads all articles, filters in Java");
 
     Instant start = Instant.now();
-    int count = articleReadService.countArticle(null, "user-1", null);
+    int count = articleReadService.countArticle(null, "johndoe", null);
     Instant end = Instant.now();
     long duration = Duration.between(start, end).toMillis();
 
@@ -106,7 +109,7 @@ public class PerformanceAnalysisTest {
     System.out.println("  After: Fully working with DB-side JOIN");
 
     Instant start = Instant.now();
-    int count = articleReadService.countArticle(null, null, "user-2");
+    int count = articleReadService.countArticle(null, null, "janedoe");
     Instant end = Instant.now();
     long duration = Duration.between(start, end).toMillis();
 

@@ -83,7 +83,6 @@ public class JpaArticleRepositoryAdapter implements ArticleRepository {
     articleEntityRepository.deleteById(article.getId());
   }
 
-  @Override
   @Cacheable(value = "articles", key = "'recent-' + #limit + '-' + #offset")
   public List<Article> findRecentArticles(int limit, int offset) {
     return articleEntityRepository
@@ -93,7 +92,6 @@ public class JpaArticleRepositoryAdapter implements ArticleRepository {
         .collect(Collectors.toList());
   }
 
-  @Override
   @Cacheable(value = "articles-by-tag", key = "#tag + '-' + #limit + '-' + #offset")
   public List<Article> findArticlesByTag(String tag, int limit, int offset) {
     return articleEntityRepository
@@ -103,7 +101,6 @@ public class JpaArticleRepositoryAdapter implements ArticleRepository {
         .collect(Collectors.toList());
   }
 
-  @Override
   @Cacheable(value = "articles-by-author", key = "#authorId + '-' + #limit + '-' + #offset")
   public List<Article> findArticlesByAuthor(String authorId, int limit, int offset) {
     return articleEntityRepository
@@ -113,7 +110,6 @@ public class JpaArticleRepositoryAdapter implements ArticleRepository {
         .collect(Collectors.toList());
   }
 
-  @Override
   @Cacheable(value = "favorited-articles", key = "#userId + '-' + #limit + '-' + #offset")
   public List<Article> findFavoritedArticles(String userId, int limit, int offset) {
     return articleEntityRepository

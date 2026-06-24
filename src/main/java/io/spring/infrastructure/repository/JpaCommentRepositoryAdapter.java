@@ -50,6 +50,7 @@ public class JpaCommentRepositoryAdapter implements CommentRepository {
         entity.getBody(),
         entity.getUserId(),
         entity.getArticleId(),
-        entity.getCreatedAt());
+        entity.getCreatedAt(),
+        entity.getUpdatedAt());
   }
 }
