@@ -59,7 +59,26 @@ dependencies {
 }
 
 tasks.named('test') {
-        useJUnitPlatform()
+    useJUnitPlatform()
+}
+
+tasks.register('testContracts', Test) {
+    group = 'verification'
+    description = 'Runs contract tests safety net suite.'
+    useJUnitPlatform()
+    filter {
+        includeTestsMatching 'io.spring.contract.ContractTestSuite'
+    }
+}
+
+tasks.register('testPerformance', Test) {
+    group = 'verification'
+    description = 'Runs performance tests in a dedicated suite.'
+    useJUnitPlatform()
+    filter {
+        includeTestsMatching 'io.spring.performance.*'
+        includeTestsMatching 'io.spring.contract.PerformanceBenchmarkTest'
+    }
 }
 
 tasks.named('clean') {
