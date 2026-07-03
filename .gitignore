@@ -2,6 +2,10 @@
 /build/
 !gradle/wrapper/gradle-wrapper.jar
 *.db
+bin/
+/bin/
+*.class
+
 
 ### STS ###
 .apt_generated
@@ -24,3 +28,38 @@ nbbuild/
 dist/
 nbdist/
 .nb-gradle/
+
+### Spring Boot ###
+/target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### Eclipse ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache/
+
+### macOS ###
+.DS_Store
+
+### Windows ###
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+### Linux ###
+*~
+
+### Logs ###
+*.log
+logs/
+
+### Application specific ###
+/application*.properties
+/application*.yml
+/application*.yaml
